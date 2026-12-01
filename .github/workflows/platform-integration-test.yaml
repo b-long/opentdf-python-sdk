@@ -52,8 +52,10 @@ jobs:
       - name: Set up go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: "1.24.x"
-          check-latest: false
+          go-version: "1.26.x"
+          # otdfctl v0.41.0 requires go >= 1.26.10; check-latest avoids
+          # resolving 1.26.x to an older cached patch release on the runner.
+          check-latest: true
 
       - name: Get grpcurl
         shell: bash
@@ -86,7 +88,7 @@ jobs:
           exit 1
 
       - name: Install otdfctl
-        run: go install github.com/opentdf/otdfctl@v0.28.0
+        run: go install github.com/opentdf/platform/otdfctl@v0.41.0
         shell: bash
 
       - name: Create creds.json for otdfctl
