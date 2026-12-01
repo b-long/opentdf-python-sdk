@@ -12,7 +12,7 @@
 
 ### ⚠ BREAKING CHANGES
 
-* **tdf:** TDF archives are now written with the spec-mandated manifest.json entry instead of 0.manifest.json. Readers accept both names. Files written by this version cannot be opened by released otdfctl, upstream Go, Java, or JS SDKs until they add a manifest.json fallback.
+* **tdf:** TDF archives are now written with the spec-mandated manifest.json entry instead of 0.manifest.json. Readers accept both names. Older readers that only look for 0.manifest.json (e.g. earlier otdfctl releases) cannot open these files; see the README interoperability note.
 
 ### Features
 
