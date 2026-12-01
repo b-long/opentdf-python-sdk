@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.1](https://github.com/b-long/opentdf-python-sdk/compare/otdf-python-v0.13.0...otdf-python-v0.13.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* integrate with otdfctl v0.41.0 ([#215](https://github.com/b-long/opentdf-python-sdk/issues/215)) ([932b789](https://github.com/b-long/opentdf-python-sdk/commit/932b78936fae278d9e37a57a926a183f18a3cc3c))
+
 ## [0.13.0](https://github.com/b-long/opentdf-python-sdk/compare/otdf-python-v0.12.0...otdf-python-v0.13.0) (2026-11-10)
 
 
