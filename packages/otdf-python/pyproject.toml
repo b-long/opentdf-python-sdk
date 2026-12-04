@@ -31,7 +31,7 @@ dependencies = [
     "httpx2>=2.12.0",
     "protobuf>=7.36.2",
     "pyjwt>=2.15.0",
-    "typing-extensions>=4.14.1",
+    "typing-extensions>=4.16.0",
     # Legacy gRPC support (may be removed in future versions)
     "grpcio>=1.74.0",
     "grpcio-status>=1.85.4",
