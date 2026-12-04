@@ -1,25 +1,8 @@
 version: 2
 updates:
-  - package-ecosystem: "pip"
+  # uv workspace: a single root uv.lock covers all packages/ members.
+  - package-ecosystem: "uv"
     directory: "/"
-    schedule:
-      interval: "weekly"
-    labels:
-      - "dependencies"
-    cooldown:
-      default-days: 7
-
-  - package-ecosystem: "pip"
-    directory: "/packages/otdf-python"
-    schedule:
-      interval: "weekly"
-    labels:
-      - "dependencies"
-    cooldown:
-      default-days: 7
-
-  - package-ecosystem: "pip"
-    directory: "/packages/otdf-python-proto"
     schedule:
       interval: "weekly"
     labels:
