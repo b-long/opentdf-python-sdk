@@ -369,8 +369,7 @@ class TDF:
                 # Collect raw segment hash bytes for root signature calculation
                 segment_hashes_raw.append(seg_hash_raw)
                 total += len(chunk)
-        # Use config fields for policy
-        policy_json = self._build_policy_json(config)
+        # Reuse the policy the key access objects were bound to above.
         # Encode policy as base64 to match Java SDK
         policy_b64 = base64.b64encode(policy_json.encode()).decode()
 
