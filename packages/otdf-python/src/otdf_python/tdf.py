@@ -6,6 +6,7 @@ import hmac
 import io
 import logging
 import os
+import uuid
 import zipfile
 from typing import TYPE_CHECKING, BinaryIO
 
@@ -27,7 +28,6 @@ from otdf_python.manifest import (
     ManifestRootSignature,
     ManifestSegment,
 )
-from otdf_python.policy_stub import NULL_POLICY_UUID
 from otdf_python.tdf_reader import resolve_manifest_name, resolve_payload_name
 from otdf_python.tdf_writer import TDFWriter
 
@@ -189,8 +189,8 @@ class TDF:
             # Create attribute objects from the attributes list (empty if no attributes)
             attr_objs = [AttributeObject(attribute=a) for a in (attributes or [])]
             body = PolicyBody(data_attributes=attr_objs, dissem=[])
-            # TODO: Replace this with a proper Policy UUID value
-            policy = PolicyObject(uuid=NULL_POLICY_UUID, body=body)
+            # Each policy gets its own UUID, which the KAS records in its audit log.
+            policy = PolicyObject(uuid=str(uuid.uuid4()), body=body)
             return _json.dumps(policy, default=self._serialize_policy_object)
 
     def _serialize_policy_object(self, obj):
