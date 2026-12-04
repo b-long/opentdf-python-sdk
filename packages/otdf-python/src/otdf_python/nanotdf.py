@@ -4,6 +4,7 @@ import contextlib
 import hashlib
 import json
 import secrets
+import uuid
 from io import BytesIO
 from typing import BinaryIO
 
@@ -17,7 +18,6 @@ from otdf_python.constants import MAGIC_NUMBER_AND_VERSION
 from otdf_python.ecc_mode import ECCMode
 from otdf_python.policy_info import PolicyInfo
 from otdf_python.policy_object import AttributeObject, PolicyBody, PolicyObject
-from otdf_python.policy_stub import NULL_POLICY_UUID
 from otdf_python.resource_locator import ResourceLocator
 from otdf_python.sdk_exceptions import SDKException
 from otdf_python.symmetric_and_payload_config import SymmetricAndPayloadConfig
@@ -57,8 +57,8 @@ class NanoTDF:
         self.collection_store = collection_store or NoOpCollectionStore()
 
     def _create_policy_object(self, attributes: list[str]) -> PolicyObject:
-        # TODO: Replace this with a proper Policy UUID value
-        policy_uuid = NULL_POLICY_UUID
+        # Each policy gets its own UUID, which the KAS records in its audit log.
+        policy_uuid = str(uuid.uuid4())
         data_attributes = [AttributeObject(attribute=a) for a in attributes]
         body = PolicyBody(data_attributes=data_attributes, dissem=[])
         return PolicyObject(uuid=policy_uuid, body=body)
