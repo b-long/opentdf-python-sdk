@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.13.2](https://github.com/b-long/opentdf-python-sdk/compare/otdf-python-v0.13.1...otdf-python-v0.13.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* **ci:** let Dependabot update uv.lock ([#225](https://github.com/b-long/opentdf-python-sdk/issues/225)) ([addc57e](https://github.com/b-long/opentdf-python-sdk/commit/addc57e2d17d8c4b8f5a5c65965d867f87685495))
+* give each new policy a random UUID instead of the nil UUID ([#220](https://github.com/b-long/opentdf-python-sdk/issues/220)) ([bc8d02b](https://github.com/b-long/opentdf-python-sdk/commit/bc8d02b92622da01291e9d6b3f2cd2ac8f2d1eee))
+
 ## [0.13.1](https://github.com/b-long/opentdf-python-sdk/compare/otdf-python-v0.13.0...otdf-python-v0.13.1) (2026-12-01)
 
 
