@@ -26,15 +26,15 @@ classifiers = [
 ]
 
 dependencies = [
-    "cryptography>=50.0.0",
+    "cryptography>=50.0.2",
     "connect-python>=0.9.0",
     "httpx2>=2.12.0",
-    "protobuf>=6.31.1",
-    "pyjwt>=2.15.0",
-    "typing-extensions>=4.14.1",
+    "protobuf>=7.36.2",
+    "pyjwt>=2.15.1",
+    "typing-extensions>=4.16.0",
     # Legacy gRPC support (may be removed in future versions)
     "grpcio>=1.74.0",
-    "grpcio-status>=1.74.0",
+    "grpcio-status>=1.85.4",
 ]
 
 [project.urls]
@@ -59,7 +59,7 @@ packages = ["src/otdf_python"]
 [dependency-groups]
 dev = [
     "pydantic-settings>=2.10.1",
-    "pytest>=8.4.1",
+    "pytest>=9.2.0",
     "ruff>=0.12.10",
     "tomli>=2.2.1 ; python_version < '3.11'",
     "protoc-gen-connect-python>=0.9.0,<0.10",
