@@ -24,7 +24,7 @@ build-backend = "hatchling.build"
 [dependency-groups]
 dev = [
     "mypy-protobuf>=3.6.0",
-    "pytest>=8.0.0",
+    "pytest>=9.2.0",
 ]
 
 [tool.pytest.ini_options]
