@@ -29,7 +29,7 @@ dependencies = [
     "cryptography>=50.0.2",
     "connect-python>=0.9.0",
     "httpx2>=2.12.0",
-    "protobuf>=7.36.2",
+    "protobuf>=7.37.0",
     "pyjwt>=2.15.1",
     "typing-extensions>=4.16.0",
     # Legacy gRPC support (may be removed in future versions)
