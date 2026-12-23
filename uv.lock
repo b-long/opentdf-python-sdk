@@ -12,6 +12,9 @@ members = [
     "otdf-python-proto",
 ]
 
+[manifest.dependency-groups]
+dev = [{ name = "ruff", specifier = ">=0.17.7" }]
+
 [[package]]
 name = "annotated-types"
 version = "0.7.0"
@@ -503,7 +506,6 @@ dev = [
     { name = "protoc-gen-openapiv2" },
     { name = "pydantic-settings" },
     { name = "pytest" },
-    { name = "ruff" },
     { name = "tomli", marker = "python_full_version < '3.11'" },
 ]
 
@@ -526,7 +528,6 @@ dev = [
     { name = "protoc-gen-openapiv2", specifier = ">=0.0.1" },
     { name = "pydantic-settings", specifier = ">=2.10.1" },
     { name = "pytest", specifier = ">=9.2.0" },
-    { name = "ruff", specifier = ">=0.17.7" },
     { name = "tomli", marker = "python_full_version < '3.11'", specifier = ">=2.2.1" },
 ]
 

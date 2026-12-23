@@ -101,16 +101,13 @@ http_client = urllib3.PoolManager()
 
 # Create Connect RPC client
 client = PolicyServiceClient(
-    base_url="https://platform.opentdf.io",
-    http_client=http_client
+    base_url="https://platform.opentdf.io", http_client=http_client
 )
 
 # Make RPC call
 request = GetPolicyRequest(id="policy-123")
 response = client.get_policy(
-    request,
-    extra_headers={"Authorization": "Bearer your-token"},
-    timeout_seconds=30.0
+    request, extra_headers={"Authorization": "Bearer your-token"}, timeout_seconds=30.0
 )
 ```
 
@@ -122,8 +119,7 @@ from otdf_python_proto.policy_connect import AsyncPolicyServiceClient
 
 async with aiohttp.ClientSession() as session:
     client = AsyncPolicyServiceClient(
-        base_url="https://platform.opentdf.io",
-        http_client=session
+        base_url="https://platform.opentdf.io", http_client=session
     )
 
     response = await client.get_policy(request)

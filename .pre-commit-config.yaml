@@ -31,14 +31,24 @@ repos:
             "--skip=uv.lock",
           ]
 
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    # Ruff version.
-    rev: v0.15.21
+  # Ruff runs from the uv environment so it uses the same version as CI
+  # (pinned in uv.lock via the root pyproject.toml dev group).
+  - repo: local
     hooks:
       # Run the linter.
       - id: ruff-check
+        name: ruff check
+        entry: uv run --frozen ruff check --force-exclude
+        language: system
+        types_or: [python, pyi, jupyter]
+        require_serial: true
       # Run the formatter.
       - id: ruff-format
+        name: ruff format
+        entry: uv run --frozen ruff format --force-exclude
+        language: system
+        types_or: [python, pyi, jupyter, markdown]
+        require_serial: true
   - repo: https://github.com/compilerla/conventional-pre-commit
     rev: v4.4.0
     hooks:
