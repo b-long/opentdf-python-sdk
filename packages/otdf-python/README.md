@@ -125,8 +125,7 @@ tests/
 ### Release Process
 
 For maintainers and contributors working on releases:
-- See [RELEASES.md](docs/RELEASES.md) for comprehensive release documentation
-- Feature branch alpha releases available for testing changes before merge
+- See [RELEASES.md](https://github.com/b-long/opentdf-python-sdk/blob/main/docs/RELEASES.md) for comprehensive release documentation
 - Automated releases via Release Please on the main branch
 
 ## License

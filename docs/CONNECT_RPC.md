@@ -12,14 +12,14 @@ Connect RPC is a protocol that brings the benefits of RPC to HTTP APIs. It's des
 
 ## Architecture
 
-The SDK uses a two-module structure for protocol buffer generation:
+The SDK is split into two workspace packages:
 
-- **Main SDK**: `src/otdf_python/` - Core SDK functionality
-- **Protocol Generation**: `otdf-python-proto/` - Generated Connect RPC and protobuf files
+- **Main SDK**: `packages/otdf-python/src/otdf_python/` - Core SDK functionality
+- **Protocol Generation**: `packages/otdf-python-proto/` - Generated Connect RPC and protobuf files
 
 ### Generated Files
 
-Connect RPC generates the following files in `otdf-python-proto/src/otdf_python_proto/`:
+Connect RPC generates the following files in `packages/otdf-python-proto/src/otdf_python_proto/`:
 
 - `*_connect.py` - Connect RPC client implementations (recommended)
 - `*_pb2.py` - Protocol buffer message definitions
@@ -32,47 +32,44 @@ Connect RPC generates the following files in `otdf-python-proto/src/otdf_python_
 Connect RPC clients are created using the generated `*_connect.py` modules:
 
 ```python
-from otdf_python_proto.kas import kas_connect
-from otdf_python_proto.policy import policy_connect
+from otdf_python_proto.kas.kas_connect import AccessServiceClientSync
 
-# Create Connect RPC clients
-kas_client = kas_connect.KeyAccessServiceClient(base_url="https://example.com")
-policy_client = policy_connect.PolicyServiceClient(
-    base_url="https://your-policy-endpoint"
-)
+kas_client = AccessServiceClientSync("https://example.com")
 ```
+
+Each service also has an async client, without the `Sync` suffix (e.g. `AccessServiceClient`).
 
 ### Authentication
 
-Connect RPC clients support standard HTTP authentication:
+Pass authentication headers with each call:
 
 ```python
-import httpx
+from otdf_python_proto.kas import kas_pb2
 
-# Create authenticated HTTP client, assuming `token` holds your auth token
-http_client = httpx.Client(headers={"Authorization": f"Bearer {token}"})
-
-# Use with Connect RPC client
-kas_client = kas_connect.KeyAccessServiceClient(
-    base_url="https://example.com", http_client=http_client
+# Assuming `token` holds your auth token
+response = kas_client.public_key(
+    kas_pb2.PublicKeyRequest(algorithm="rsa:2048"),
+    headers={"Authorization": f"Bearer {token}"},
 )
 ```
 
 ## Regenerating Connect RPC Files
 
-To regenerate the Connect RPC and protobuf files:
+To regenerate the Connect RPC and protobuf files, from the repository root:
 
 ```bash
-cd otdf-python-proto
+uv sync --all-packages
+cd packages/otdf-python-proto
 uv run python scripts/generate_connect_proto.py
 ```
 
 ### Download Fresh Proto Files
 
-To download the latest protocol definitions:
+To download the protocol definitions before generating, from the repository root:
 
 ```bash
-cd otdf-python-proto
+uv sync --all-packages
+cd packages/otdf-python-proto
 uv run python scripts/generate_connect_proto.py --download
 ```
 
@@ -94,35 +91,37 @@ If migrating from legacy gRPC clients:
 
 1. Replace `*_pb2_grpc.py` imports with `*_connect.py`
 2. Update client instantiation to use base URLs instead of channels
-3. Leverage HTTP client features for authentication and configuration
+3. Pass authentication headers with each call instead of gRPC metadata
 
 ## Testing
 
-Connect RPC clients can be easily mocked and tested using standard HTTP testing tools:
+Clients send requests with [pyqwest](https://pypi.org/project/pyqwest/), so tools that mock `httpx` (such as `respx`) do not intercept them. Instead, serve a fake service in-process:
 
 ```python
-import httpx
-import respx
-from otdf_python_proto.kas import kas_pb2, kas_connect
+import pyqwest
+from otdf_python_proto.kas import kas_pb2
+from otdf_python_proto.kas.kas_connect import (
+    AccessServiceClientSync,
+    AccessServiceSync,
+    AccessServiceWSGIApplication,
+)
+from pyqwest.testing import WSGITransport
 
 
-@respx.mock
-def test_connect_rpc_client():
-    # 1. Create a sample protobuf response message
-    expected_response = kas_pb2.RewrapResponse(entity_wrapped_key=b"some-unwrapped-key")
+class FakeAccessService(AccessServiceSync):
+    def public_key(self, request, ctx):
+        return kas_pb2.PublicKeyResponse(public_key="some-key", kid="r1")
 
-    # 2. Mock the correct Connect RPC endpoint URL
-    respx.post("https://example.com/kas.AccessService/Rewrap").mock(
-        return_value=httpx.Response(
-            200,
-            # 3. Return the serialized protobuf message as content
-            content=expected_response.SerializeToString(),
-            headers={"Content-Type": "application/proto"},
-        )
+
+def test_public_key():
+    transport = WSGITransport(AccessServiceWSGIApplication(FakeAccessService()))
+    client = AccessServiceClientSync(
+        "http://localhost", http_client=pyqwest.SyncClient(transport=transport)
     )
 
-    client = kas_connect.KeyAccessServiceClient(base_url="https://example.com")
-    # Test client calls...
+    response = client.public_key(kas_pb2.PublicKeyRequest(algorithm="rsa:2048"))
+
+    assert response.kid == "r1"
 ```
 
 ## Error Handling
@@ -130,7 +129,7 @@ def test_connect_rpc_client():
 Connect RPC provides structured error handling through standard HTTP status codes and error details:
 
 ```python
-from connectrpc import ConnectError
+from connectrpc.errors import ConnectError
 
 try:
     # Assuming `kas_client` and `request` are defined as in previous examples
@@ -142,8 +141,8 @@ except ConnectError as e:
 
 ## Performance Considerations
 
-- Use connection pooling with `httpx.Client` for better performance
-- Configure appropriate timeouts for your use case
+- Share one `pyqwest.SyncClient` between clients (via `http_client`) to reuse connections
+- Configure appropriate timeouts for your use case (`timeout_ms`)
 - Consider using binary encoding for high-throughput scenarios
 
 ## Additional Resources

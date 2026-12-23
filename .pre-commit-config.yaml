@@ -5,8 +5,7 @@ default_install_hook_types:
   - post-rewrite
 exclude: |
   (?x)^(
-    otdf-python-proto/generated/.*
-    | packages/otdf-python-proto/src/otdf_python_proto/.*
+    packages/otdf-python-proto/src/otdf_python_proto/.*
     | packages/otdf-python-proto/proto-files/.*
     | packages/otdf-python-proto/buf.yaml
     | packages/otdf-python-proto/buf.gen.yaml

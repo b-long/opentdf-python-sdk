@@ -82,14 +82,15 @@ uv run pytest tests/ -m integration
 
 ### Protobuf & Connect RPC Generation
 
-This project uses a dedicated submodule, `otdf-python-proto/`, for generating Python protobuf files and Connect RPC clients from OpenTDF platform proto definitions.
+This project uses a dedicated workspace package, `packages/otdf-python-proto/`, for generating Python protobuf files and Connect RPC clients from OpenTDF platform proto definitions.
 
 #### Regenerating Protobuf & Connect RPC Files
 
-From the submodule:
+From the repository root:
 ```bash
-cd otdf-python-proto
+uv sync --all-packages
+cd packages/otdf-python-proto
 uv run python scripts/generate_connect_proto.py
 ```
 
-See [`otdf-python-proto/README.md`](../otdf-python-proto/README.md) and [`CONNECT_RPC.md`](./CONNECT_RPC.md) for details.
+See [`packages/otdf-python-proto/README.md`](../packages/otdf-python-proto/README.md) and [`CONNECT_RPC.md`](./CONNECT_RPC.md) for details.
