@@ -126,7 +126,6 @@ tests/
 
 For maintainers and contributors working on releases:
 - See [RELEASES.md](docs/RELEASES.md) for comprehensive release documentation
-- Feature branch alpha releases available for testing changes before merge
 - Automated releases via Release Please on the main branch
 
 ## License

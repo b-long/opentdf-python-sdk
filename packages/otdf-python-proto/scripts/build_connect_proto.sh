@@ -52,7 +52,7 @@ uv sync
 # Check if connect-python is available
 if ! uv run python -c "import connectrpc" 2>/dev/null; then
     echo "Error: connect-python is not in the installed dependencies."
-    echo "It may need to be added first. Run: uv run python scripts/setup_connect_rpc.py"
+    echo "Run 'uv sync' from the repository root to install the workspace dependencies."
     echo "Then re-run this script."
     exit 1
 fi

@@ -1,123 +1,51 @@
 # Release Process for OpenTDF Python SDK
 
-This document describes the automated release process for the OpenTDF Python SDK using Release Please and GitHub Actions.
+Releases are automated with [Release Please](https://github.com/googleapis/release-please) and GitHub Actions. All releases are stable releases, made from the `main` branch and published to [PyPI](https://pypi.org/project/otdf-python/). There is no alpha/prerelease channel.
 
-## Overview
+## Creating a Release
 
-The OpenTDF Python SDK publishes stable releases from the `main` branch:
+1. Merge changes to `main` using [conventional commit messages](#conventional-commit-messages).
+2. Once the test suite passes, Release Please opens (or updates) a release PR with the version bump and changelog.
+3. Merge the release PR. After the test suite passes again, GitHub Actions:
+   - Creates the tag and GitHub release
+   - Builds the package from that tag
+   - Publishes it to PyPI
 
-- **`main` branch**: Creates stable releases (e.g., `v1.0.0`) → Published to PyPI
+Hotfixes follow the same process, using a `fix:` commit.
 
-There is currently no `develop` branch and no alpha/prerelease channel. All releases are stable releases published to PyPI.
-
-## Automated Release Process
-
-### Prerequisites
-
-✅ **All tests must pass** before any release:
-- Unit tests via GitHub Actions test suite
-- Integration tests
-- Code quality checks (linting, formatting)
-
-### Creating a Stable Release
-
-1. **Commit with Conventional Commit Messages** to `main`:
-   ```bash
-   git checkout main
-   git commit -m "feat: add new encryption algorithm support"
-   git commit -m "fix: resolve TDF decryption issue with large files"
-   git push origin main
-   ```
-
-2. **Automated Process**:
-   - Release Please creates a PR with a version bump and changelog
-   - Once the PR is merged, GitHub Actions automatically:
-     - Runs the full test suite
-     - Builds the package
-     - Creates a GitHub release
-     - Publishes to PyPI
-
-## Version Numbering
-
-Release Please uses `.release-please-manifest.json` to track the last released version. When it runs, it:
-1. Reads the manifest to find the last released version
-2. Analyzes conventional commits since that version
-3. Calculates the next version based on commit types (`feat`, `fix`, etc.)
-
-Stable versions follow semantic versioning (e.g., `v0.10.0`, `v0.10.1`) and are published to PyPI (pypi.org).
-
-## Manual Release Triggers
-
-You can manually trigger a release via GitHub Actions:
-- Go to **Actions** → **"Release Please"** → **"Run workflow"**
+To run the workflow manually, go to **Actions** → **Release Please** → **Run workflow**, and select the `main` branch.
 
 ## Conventional Commit Messages
 
-Release Please determines version bumps based on commit message types:
+Release Please works out the next version from the commits since the last release:
 
-- `feat:` → Minor version bump (new features)
-- `fix:` → Patch version bump (bug fixes)
-- `BREAKING CHANGE:` → Major version bump (breaking changes)
-- `docs:`, `chore:`, `style:` → No version bump
+- `feat:` → Minor version bump
+- `fix:` → Patch version bump
+- Breaking changes, marked with `!` (e.g. `feat!:`) or a `BREAKING CHANGE:` footer → Major version bump, or minor while the version is below 1.0 (`bump-minor-pre-major`)
 
-Examples:
-```bash
-git commit -m "feat: add support for new TDF format"          # Minor bump
-git commit -m "fix: resolve memory leak in encryption"       # Patch bump
-git commit -m "feat!: redesign SDK API (BREAKING CHANGE)"    # Major bump
-```
+The `changelog-sections` setting in `.release-please-config.json` lists the other accepted types. Types marked `hidden` there are left out of the changelog and do not trigger a release on their own.
 
-## Testing a Release
+## Packages
 
-```bash
-# Install from PyPI
-pip install otdf-python==0.10.0
+This repository contains two packages, which share one version number:
+- `otdf-python`: the SDK, published to PyPI
+- `otdf-python-proto`: generated protobuf code, bundled into the `otdf-python` wheel and not published separately
 
-# Test functionality
-python -c "import otdf_python; print('Release works!')"
-```
-
-## Multi-Package Releases
-
-This repository manages two packages:
-- `otdf-python` (main SDK)
-- `otdf-python-proto` (protobuf submodule)
-
-Release Please automatically updates version references in both packages using the `extra-files` configuration.
-
-## Troubleshooting
-
-### No Release Created
-- Verify commits use conventional commit format
-- Check that tests pass in GitHub Actions
-- Ensure commits were pushed to `main`
-
-### Failed Publishing
-- Check GitHub Actions logs for detailed error messages
-- Verify PyPI trusted publisher configuration
-- Ensure the version doesn't already exist on PyPI
-
-## Emergency Procedures
-
-### Hotfix for Stable Release
-```bash
-# Create hotfix directly on main
-git checkout main
-git commit -m "fix: critical security vulnerability"
-git push origin main
-# Release Please will create a patch release
-```
+Release Please updates the version in both, using the `extra-files` setting.
 
 ## Configuration Files
 
 - `.release-please-config.json`: Release configuration
-- `.release-please-manifest.json`: Version tracking
+- `.release-please-manifest.json`: Last released version
 - `.github/workflows/release-please.yaml`: GitHub Actions workflow
 
-## Support
+## Troubleshooting
 
-For release issues:
-1. Check GitHub Actions logs in the "Release Please" workflow
-2. Review the Release Please documentation
-3. Create a GitHub issue with workflow logs
-4. Contact repository maintainers
+### No Release PR Created
+- Check that the commits use the conventional commit format, and that at least one has a type that is not `hidden`
+- Check that the test suite passed in the **Release Please** workflow run
+
+### Failed Publishing
+- Check the `publish` job logs in the **Release Please** workflow run
+- Verify the PyPI trusted publisher configuration
+- Ensure the version doesn't already exist on PyPI

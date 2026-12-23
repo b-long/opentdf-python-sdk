@@ -12,7 +12,6 @@ echo "🔧 Environment Configuration:"
 echo "   TOKEN_URL: ${TOKEN_URL}"
 echo "   OTDF_HOST_AND_PORT: ${OTDF_HOST_AND_PORT}"
 echo "   OTDF_CLIENT: ${OTDF_CLIENT}"
-echo "   OTDF_CLIENT_SECRET: ${OTDF_CLIENT_SECRET}"
 echo ""
 
 get_token() {
