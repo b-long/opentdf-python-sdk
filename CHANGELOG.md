@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.13.3](https://github.com/b-long/opentdf-python-sdk/compare/otdf-python-v0.13.2...otdf-python-v0.13.3) (2026-12-23)
+
+
+### Bug Fixes
+
+* remove references to legacy (gopy) version ([#244](https://github.com/b-long/opentdf-python-sdk/issues/244)) ([9cc4f15](https://github.com/b-long/opentdf-python-sdk/commit/9cc4f15072c04d9cd73ebcab5fe83fca89b1faa8))
+* various nits & documentation bugs ([#247](https://github.com/b-long/opentdf-python-sdk/issues/247)) ([89c182c](https://github.com/b-long/opentdf-python-sdk/commit/89c182c0fc56956f34c92eb92c44b5b3238147f5))
+
 ## [0.13.2](https://github.com/b-long/opentdf-python-sdk/compare/otdf-python-v0.13.1...otdf-python-v0.13.2) (2026-12-08)
 
 
