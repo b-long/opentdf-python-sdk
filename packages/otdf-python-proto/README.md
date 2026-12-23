@@ -104,10 +104,10 @@ client = PolicyServiceClient(
     base_url="https://platform.opentdf.io", http_client=http_client
 )
 
-# Make RPC call
+# Make RPC call, assuming `token` holds your auth token
 request = GetPolicyRequest(id="policy-123")
 response = client.get_policy(
-    request, extra_headers={"Authorization": "Bearer your-token"}, timeout_seconds=30.0
+    request, extra_headers={"Authorization": f"Bearer {token}"}, timeout_seconds=30.0
 )
 ```
 
