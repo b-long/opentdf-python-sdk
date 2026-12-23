@@ -24,7 +24,7 @@ Runtime dependencies are declared in `pyproject.toml`.
 From the repository root:
 
 ```bash
-uv sync
+uv sync --all-packages
 cd packages/otdf-python-proto
 uv run python scripts/generate_connect_proto.py
 ```
@@ -40,4 +40,4 @@ This generates:
 ## Troubleshooting
 
 - **`buf` not found**: install it using the link above.
-- **`protoc-gen-connect-python` not found**: run `uv sync` from the repository root. Running it inside this package removes the plugin, which is a development dependency of `otdf-python`.
+- **`protoc-gen-connect-python` not found**: run `uv sync --all-packages`. A plain `uv sync` inside this package removes the plugin, which is a development dependency of `otdf-python`.

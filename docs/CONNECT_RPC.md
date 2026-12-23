@@ -55,18 +55,20 @@ response = kas_client.public_key(
 
 ## Regenerating Connect RPC Files
 
-To regenerate the Connect RPC and protobuf files:
+To regenerate the Connect RPC and protobuf files, from the repository root:
 
 ```bash
+uv sync --all-packages
 cd packages/otdf-python-proto
 uv run python scripts/generate_connect_proto.py
 ```
 
 ### Download Fresh Proto Files
 
-To download the latest protocol definitions:
+To download the protocol definitions before generating, from the repository root:
 
 ```bash
+uv sync --all-packages
 cd packages/otdf-python-proto
 uv run python scripts/generate_connect_proto.py --download
 ```

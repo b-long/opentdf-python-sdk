@@ -88,6 +88,7 @@ This project uses a dedicated workspace package, `packages/otdf-python-proto/`, 
 
 From the repository root:
 ```bash
+uv sync --all-packages
 cd packages/otdf-python-proto
 uv run python scripts/generate_connect_proto.py
 ```
