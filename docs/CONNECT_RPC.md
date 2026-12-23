@@ -37,7 +37,9 @@ from otdf_python_proto.policy import policy_connect
 
 # Create Connect RPC clients
 kas_client = kas_connect.KeyAccessServiceClient(base_url="https://example.com")
-policy_client = policy_connect.PolicyServiceClient(base_url="https://your-policy-endpoint")
+policy_client = policy_connect.PolicyServiceClient(
+    base_url="https://your-policy-endpoint"
+)
 ```
 
 ### Authentication
@@ -48,14 +50,11 @@ Connect RPC clients support standard HTTP authentication:
 import httpx
 
 # Create authenticated HTTP client, assuming `token` holds your auth token
-http_client = httpx.Client(
-    headers={"Authorization": f"Bearer {token}"}
-)
+http_client = httpx.Client(headers={"Authorization": f"Bearer {token}"})
 
 # Use with Connect RPC client
 kas_client = kas_connect.KeyAccessServiceClient(
-    base_url="https://example.com",
-    http_client=http_client
+    base_url="https://example.com", http_client=http_client
 )
 ```
 
@@ -106,12 +105,11 @@ import httpx
 import respx
 from otdf_python_proto.kas import kas_pb2, kas_connect
 
+
 @respx.mock
 def test_connect_rpc_client():
     # 1. Create a sample protobuf response message
-    expected_response = kas_pb2.RewrapResponse(
-        entity_wrapped_key=b'some-unwrapped-key'
-    )
+    expected_response = kas_pb2.RewrapResponse(entity_wrapped_key=b"some-unwrapped-key")
 
     # 2. Mock the correct Connect RPC endpoint URL
     respx.post("https://example.com/kas.AccessService/Rewrap").mock(
@@ -119,7 +117,7 @@ def test_connect_rpc_client():
             200,
             # 3. Return the serialized protobuf message as content
             content=expected_response.SerializeToString(),
-            headers={'Content-Type': 'application/proto'}
+            headers={"Content-Type": "application/proto"},
         )
     )
 

@@ -94,7 +94,6 @@ decrypted_data = tdf_reader.payload
 # Save decrypted data
 with open("decrypted.txt", "wb") as f:
     f.write(decrypted_data)
-
 ```
 
 ## TDF container format
