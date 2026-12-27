@@ -8,7 +8,7 @@ members = ["packages/otdf-python", "packages/otdf-python-proto"]
 # both CI and pre-commit via `uv run`, so uv.lock is the single source of its version.
 [dependency-groups]
 dev = [
-    "ruff>=0.17.7",
+    "ruff>=0.17.8",
 ]
 
 [tool.pytest.ini_options]
